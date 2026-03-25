@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Театр оперы и балета Харита</title>
+    <!-- Подключаем винтажные шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Сброс стилей */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #121212;
+            font-family: 'Open Sans', sans-serif;
+            color: #F5E6D3;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Типографика */
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Золотые акценты */
+        .gold-text {
+            color: #B78C4B;
+        }
+
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #B78C4B, #B78C4B, #B78C4B, transparent);
+            width: 100%;
+            max-width: 300px;
+            margin: 20px 0;
+        }
+
+        .gold-line-center {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #B78C4B, #B78C4B, #B78C4B, transparent);
+            width: 100%;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+
+        .gold-border {
+            border: 1px solid rgba(183, 140, 75, 0.3);
+            padding: 8px 20px;
+            display: inline-block;
+            border-radius: 2px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: #B78C4B;
+            color: #121212;
+            border: 1px solid #B78C4B;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: #F5E6D3;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #F5E6D3;
+            border: 1px solid #B78C4B;
+        }
+
+        .btn-outline:hover {
+            background: #B78C4B;
+            color: #121212;
+        }
+
+        /* Навигация */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(183, 140, 75, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            line-height: 1;
+            color: #F5E6D3;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #B78C4B;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #F5E6D3;
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #B78C4B;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #B78C4B;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero секция */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #B78C4B;
+            margin-bottom: 20px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 300;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #F5E6D3;
+        }
+
+        .hero-title i {
+            color: #B78C4B;
+            font-style: italic;
+            display: block;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Секция афиши */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-label {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: #B78C4B;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: #F5E6D3;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #1D1D1D;
+            padding: 40px 30px;
+            border: 1px solid rgba(183, 140, 75, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            text-align: center;
+        }
+
+        .card:hover {
+            border-color: #B78C4B;
+            transform: translateY(-10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #B78C4B, #B78C4B, #B78C4B, transparent);
+        }
+
+        .card-date {
+            font-size: 1rem;
+            color: #B78C4B;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .card-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #F5E6D3;
+        }
+
+        .card-text {
+            margin-bottom: 25px;
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        .card-link {
+            color: #B78C4B;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #B78C4B;
+            padding-bottom: 3px;
+            transition: all 0.3s;
+        }
+
+        .card-link:hover {
+            color: #F5E6D3;
+            border-bottom-color: #F5E6D3;
+        }
+
+        /* О театре */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: #1D1D1D;
+            padding: 60px;
+            border: 1px solid rgba(183, 140, 75, 0.15);
+            margin: 40px 0;
+        }
+
+        .about-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .about-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #B78C4B;
+            border-left: 3px solid #B78C4B;
+            padding-left: 25px;
+            margin-top: 30px;
+        }
+
+        .about-image {
+            background: #121212;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(183, 140, 75, 0.2);
+            font-size: 1.5rem;
+            color: #B78C4B;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Репертуар (мини сетка) */
+        .repertoire-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .repertoire-item {
+            background: #1D1D1D;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(183, 140, 75, 0.1);
+        }
+
+        .repertoire-item span {
+            color: #B78C4B;
+            font-size: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .repertoire-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .repertoire-item p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Футер */
+        footer {
+            background: #0A0A0A;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(183, 140, 75, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: #F5E6D3;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: #B78C4B;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(183, 140, 75, 0.1);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .about {
+                grid-template-columns: 1fr;
+                padding: 40px;
+            }
+            
+            .about-image {
+                height: 300px;
+            }
+            
+            .repertoire-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .repertoire-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .about {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Навигация -->
+    <div class="container">
+        <nav class="navbar">
+    <div class="logo">
+        <h1>Харита</h1>
+        <p>театр оперы и балета</p>
+    </div>
+    <div class="nav-links">
+        <a href="afisha.php">Афиша</a>
+        <a href="#about">О театре</a>
+        <a href="repertoire.php">Репертуар</a>
+        <?php if (isset($_SESSION['user_id'])): ?>
+            <a href="lk.php">Личный кабинет</a>
+            <span class="user-name"><?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
+        <?php else: ?>
+            <a href="vhod.php">Вход</a>
+            <a href="reg.php">Регистрация</a>
+        <?php endif; ?>
+    </div>
+</nav>
+    </div>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-subtitle">Сезон 2024/2025</div>
+            <h1 class="hero-title">Искусство, <i>рождённое</i> вдохновением</h1>
+            <p class="hero-description">Добро пожаловать в театр «Харита» — пространство, где опера и балет обретают новое дыхание, сохраняя вековые традиции русского искусства.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Купить билет</a>
+                <a href="afisha.php" class="btn btn-outline">Изучить афишу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Золотая линия -->
+    <div class="container">
+        <div class="gold-line-center"></div>
+    </div>
+
+    <!-- Афиша -->
+    <section class="section" id="afisha">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Ближайшие события</div>
+                <h2 class="section-title">Афиша театра</h2>
+                <div class="gold-line-center"></div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-date">20 ДЕКАБРЯ, 19:00</div>
+                    <h3 class="card-title">Лебединое озеро</h3>
+                    <p class="card-text">Балет П.И. Чайковского в классической постановке. Волшебство музыки и танца в исполнении лучших солистов.</p>
+                    <a href="#" class="card-link">Подробнее →</a>
+                </div>
+                <div class="card">
+                    <div class="card-date">22 ДЕКАБРЯ, 18:30</div>
+                    <h3 class="card-title">Травиата</h3>
+                    <p class="card-text">Опера Джузеппе Верди. Трагическая история любви, полная страсти, драматизма и великолепной музыки.</p>
+                    <a href="#" class="card-link">Подробнее →</a>
+                </div>
+                <div class="card">
+                    <div class="card-date">25 ДЕКАБРЯ, 19:00</div>
+                    <h3 class="card-title">Щелкунчик</h3>
+                    <p class="card-text">Рождественская сказка для всей семьи. Подарите себе и своим близким новогоднее настроение.</p>
+                    <a href="#" class="card-link">Подробнее →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О театре -->
+    <div class="container" id="about">
+        <div class="about">
+            <div class="about-content">
+                <h2>О театре «Харита»</h2>
+                <p>Наш театр — это гармония классики и современного прочтения. Мы бережно храним традиции оперного и балетного искусства, при этом открыты для экспериментов и новых форм.</p>
+                <p>«Харита» — имя, символизирующее изящество и вдохновение. Для нас важно, чтобы каждый зритель чувствовал магию театра с порога, погружаясь в атмосферу прекрасного.</p>
+                <div class="about-quote">
+                    "Театр начинается не с вешалки, а с сердечного трепета"
+                </div>
+            </div>
+            <div class="about-image" style="background-image: url('images/theater-hall.jpg'); background-size: cover; background-position: center; position: relative;">
+                
+</div>
+        </div>
+    </div>
+
+    <!-- Репертуар -->
+    <section class="section" id="repertoire">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Наследие</div>
+                <h2 class="section-title">Репертуар</h2>
+                <div class="gold-line-center"></div>
+            </div>
+
+            <div class="repertoire-grid">
+    <!-- Евгений Онегин -->
+    <div class="repertoire-item" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/onegin.jpg'); background-size: cover; background-position: center; padding: 40px 20px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid #B78C4B;">
+        <span style="font-size: 3rem; color: #B78C4B; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">♫</span>
+        <h4 style="color: #F5E6D3; font-size: 1.8rem; margin-bottom: 8px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Евгений Онегин</h4>
+        <p style="color: #F5E6D3; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Опера П.И. Чайковского</p>
+    </div>
+    
+    <!-- Спящая красавица -->
+    <div class="repertoire-item" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/krasavica.jpg'); background-size: cover; background-position: center; padding: 40px 20px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid #B78C4B;">
+        <span style="font-size: 3rem; color: #B78C4B; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">♫</span>
+        <h4 style="color: #F5E6D3; font-size: 1.8rem; margin-bottom: 8px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Спящая красавица</h4>
+        <p style="color: #F5E6D3; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Балет в трёх действиях</p>
+    </div>
+    
+    <!-- Пиковая дама -->
+    <div class="repertoire-item" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/dama.jpg'); background-size: cover; background-position: center; padding: 40px 20px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid #B78C4B;">
+        <span style="font-size: 3rem; color: #B78C4B; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">♫</span>
+        <h4 style="color: #F5E6D3; font-size: 1.8rem; margin-bottom: 8px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Пиковая дама</h4>
+        <p style="color: #F5E6D3; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Опера, мистическая драма</p>
+    </div>
+    
+    <!-- Жизель -->
+    <div class="repertoire-item" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/jizel.jpg'); background-size: cover; background-position: center; padding: 40px 20px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid #B78C4B;">
+        <span style="font-size: 3rem; color: #B78C4B; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">♫</span>
+        <h4 style="color: #F5E6D3; font-size: 1.8rem; margin-bottom: 8px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Жизель</h4>
+        <p style="color: #F5E6D3; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Романтический балет</p>
+    </div>
+    
+    <!-- Риголетто -->
+    <div class="repertoire-item" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/rigoletto.jpg'); background-size: cover; background-position: center; padding: 40px 20px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid #B78C4B;">
+        <span style="font-size: 3rem; color: #B78C4B; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">♫</span>
+        <h4 style="color: #F5E6D3; font-size: 1.8rem; margin-bottom: 8px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Риголетто</h4>
+        <p style="color: #F5E6D3; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Опера Джузеппе Верди</p>
+    </div>
+    
+    <!-- Дон Кихот -->
+    <div class="repertoire-item" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/don.jpg'); background-size: cover; background-position: center; padding: 40px 20px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px solid #B78C4B;">
+        <span style="font-size: 3rem; color: #B78C4B; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">♫</span>
+        <h4 style="color: #F5E6D3; font-size: 1.8rem; margin-bottom: 8px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Дон Кихот</h4>
+        <p style="color: #F5E6D3; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Балет Л. Минкуса</p>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Контакты / Призыв к действию -->
+    <div class="container">
+        <div style="text-align: center; padding: 40px 0;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Откройте для себя <span class="gold-text">мир искусства</span></h2>
+            <p style="max-width: 600px; margin: 0 auto 30px; opacity: 0.8;">Присоединяйтесь к нам в театре или следите за новостями онлайн</p>
+            <a href="#" class="btn btn-primary">Смотреть все события</a>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Харита</h3>
+                    <p>Театр оперы и балета</p>
+                    <p>© 2024 Все права защищены</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>г. Екатеринбург, ул. Театральная, 1</p>
+                    <p>+7 (343) 123-45-67</p>
+                    <p>info@harita-theatre.ru</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Социальные сети</h4>
+                    <div class="social-links">
+                        <a href="#">ВК</a>
+                        <a href="#">TG</a>
+                        <a href="#">YT</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Разработано с любовью к искусству</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
